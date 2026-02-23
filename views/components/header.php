@@ -14,7 +14,7 @@ if ($view == 'my-movies') {
 
 ?>
 
-<header class="text-gray-300 border-b border-gray-300/20">
+<header class="text-gray-400 border-b border-gray-300/20">
   <nav class="flex justify-between items-center px-6 py-4">
     <img src="images/logo-ab.png" class="w-12" alt="logo ab" />
     <ul class="flex items-center gap-4 text-gray-400 p-1">
