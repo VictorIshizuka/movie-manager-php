@@ -25,14 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     compact('email')
   )->fetch();
 
+  if (empty($user) || !password_verify($password, $user->password)) {
+    flash()->push('validation_login', ['Usuário ou senha estão incorretos!']);
+
+    header('Location:/login');
+    exit();
+  }
+
   if ($user) {
-    if (!password_verify($password, $user->password)) {
-
-      flash()->push('validation_login', ['Usuário ou senha estão incorretos!']);
-
-      header('Location:/login');
-      exit();
-    }
 
     $_SESSION['auth'] = $user;
 
