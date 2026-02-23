@@ -1,6 +1,7 @@
 <?php
 
 require "../models/User.php";
+require "../models/Evaluation.php";
 
 session_start();
 
