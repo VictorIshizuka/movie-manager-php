@@ -18,7 +18,7 @@ class Validation
 
                 if ($rule == 'confirmed') {
 
-                    $validation->$rule($field, $valueField, $data["{$field}confirmed"]);
+                    $validation->$rule($field, $valueField, $data["{$field}_confirmed"]);
                 } else if (str_contains($rule, ':')) {
 
                     $temp = explode(':', $rule);
@@ -43,7 +43,7 @@ class Validation
 
         if (strlen($value) == 0) {
 
-            $this->validations[] = "O campo $field é obrigatório.";
+            $this->validations[$field] = "O campo $field é obrigatório.";
         }
     }
 
@@ -52,7 +52,7 @@ class Validation
 
         if (! filter_var($value, FILTER_VALIDATE_EMAIL)) {
 
-            $this->validations[] = "O campo $field é inválido.";
+            $this->validations[$field] = "O campo $field é inválido.";
         }
     }
 
@@ -61,7 +61,7 @@ class Validation
 
         if ($value != $valueConfirmed) {
 
-            $this->validations[] = "O campo $field de confirmação está diferente.";
+            $this->validations[$field] = "O campo $field de confirmação está diferente.";
         }
     }
 
@@ -84,7 +84,7 @@ class Validation
 
         if ($result) {
 
-            $this->validations[] = "O campo $field já está sendo usado.";
+            $this->validations[$field] = "O campo $field já está sendo usado.";
         }
     }
 
@@ -93,7 +93,7 @@ class Validation
 
         if (strlen($value) <= $min) {
 
-            $this->validations[] = "O campo $field precisa ter um mínimo de $min caracteres.";
+            $this->validations[$field] = "O campo $field precisa ter um mínimo de $min caracteres.";
         }
     }
 
@@ -102,7 +102,7 @@ class Validation
 
         if (strlen($value) > $max) {
 
-            $this->validations[] = "O cmapo $field precisa ter um máximo de $max caracteres.";
+            $this->validations[$field] = "O cmapo $field precisa ter um máximo de $max caracteres.";
         }
     }
 
@@ -111,13 +111,13 @@ class Validation
 
         if (! strpbrk($value, "!#$%&'()*+,-./:;<=>?@[\]^_`{|}~")) {
 
-            $this->validations[] = "O campo $field precisa de um caractere especial.";
+            $this->validations[$field] = "O campo $field precisa de um caractere especial.";
         }
     }
 
     public function isInvalid($customName = null)
     {
-
+        // dd($this->validations);
         $key = 'validations';
 
         if ($customName) {

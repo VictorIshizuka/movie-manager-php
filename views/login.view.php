@@ -24,6 +24,11 @@
       </div>
       <input type="email" name="email" placeholder="E-mail" class="w-full pl-10 pr-4 py-3 rounded-sm bg-transparent border border-gray-800 text-white focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all placeholder:text-gray-600">
     </div>
+    <?php if ($error = get_error($errors, 'email')): ?>
+      <p class="text-red-500 text-xs mt-1 ml-1 animate-pulse italic">
+        <?= $error ?>
+      </p>
+    <?php endif; ?>
 
     <div class="relative">
       <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-600">
@@ -33,6 +38,11 @@
       </div>
       <input type="password" name="password" placeholder="Senha" class="w-full pl-10 pr-4 py-3 rounded-sm bg-transparent border border-gray-800 text-white focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all placeholder:text-gray-600">
     </div>
+    <?php if ($error = get_error($errors, 'password')): ?>
+      <p class="text-red-500 text-xs mt-1 ml-1 animate-pulse italic">
+        <?= $error ?>
+      </p>
+    <?php endif; ?>
 
     <button type="submit" class="w-full py-3 px-4 bg-purple-700 hover:bg-purple-600 text-white font-semibold rounded-sm transition-all shadow-lg shadow-purple-900/40 uppercase tracking-widest">
       Entrar

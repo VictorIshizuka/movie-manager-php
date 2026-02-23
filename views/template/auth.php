@@ -17,6 +17,20 @@
       </div>
     </div>
 
+    <?php
+
+    $errors = flash()->get("validations_{$view}") ?? [];
+    // var_dump($erros);
+
+    function get_error($errors, $field)
+    {
+      if (isset($errors[$field])) {
+        return is_array($errors[$field]) ? $errors[$field][0] : $errors[$field];
+      }
+      return null;
+    }
+    ?>
+
     <div class="flex-1 flex items-start justify-center p-6 pt-24 bg-gray-950">
       <?php require "../views/{$view}.view.php" ?>
     </div>
