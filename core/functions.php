@@ -7,8 +7,7 @@ function view($view, $data = [])
     $$key = $value;
   }
 
-  auth() ? require '../views/template/app.php' :
-    require '../views/template/auth.php';
+  require '../views/template/html.php';
 }
 
 function dd(...$dump)

@@ -1,15 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>movie manager</title>
-</head>
-
-<body>
+<body class="bg-gray-100 p-2">
 
   <?php require "../views/{$view}.view.php" ?>
-</body>
 
-</html>
+</body>
