@@ -42,6 +42,15 @@
               <?= $validacao[0] ?>
             </div>
           <?php endif; ?>
+          <?php if ($message = flash()->get('message')): ?>
+
+            <div class="border-green-500/80 bg-green-500/40 text-green-500/80 px-4 py-1 rounded-md border-2 text-sm font-bold">
+
+              <?= $message ?>
+
+            </div>
+
+          <?php endif; ?>
         </div>
 
         <?php require "../views/{$view}.view.php" ?>

@@ -83,7 +83,7 @@
     </div>
 
     <div class="flex items-center justify-end gap-6">
-      <a href="/dashboard" class="text-gray-400 hover:text-white transition-colors uppercase text-xs font-bold tracking-widest">Cancelar</a>
+      <a href="/my-movies" class="text-gray-400 hover:text-white transition-colors uppercase text-xs font-bold tracking-widest">Cancelar</a>
       <button type="submit" class="py-2 px-4 bg-purple-700 hover:bg-purple-600 text-white font-semibold rounded-sm transition-all shadow-lg shadow-purple-900/40 uppercase tracking-widest">
         Salvar
       </button>

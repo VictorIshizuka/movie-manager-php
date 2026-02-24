@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     header("Location: /my-movies");
     exit();
   } else {
-    flash()->push('validations_create-movie', 'Falha ao salvar a capa do filme.');
+    flash()->push('validation_create-movie', ['Falha ao salvar a capa do filme.']);
     header('Location: /create-movie');
     exit();
   }

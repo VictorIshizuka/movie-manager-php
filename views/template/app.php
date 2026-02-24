@@ -27,6 +27,21 @@
         </div>
       </div>
     <?php endif; ?>
+
+    <?php if ($validacao = flash()->get("validation_{$view}")): ?>
+      <div class="border-red-500/80 bg-red-500/40 text-red-500/80 px-4 py-1 rounded-md border-2 text-sm font-bold  w-full max-w-4xl mx-auto">
+        <?= $validacao[0] ?>
+      </div>
+    <?php endif; ?>
+    <?php if ($message = flash()->get('message')): ?>
+
+      <div class="border-green-500/80 bg-green-500/40 text-green-500/80 px-4 py-1 rounded-md border-2 text-sm font-bold w-full max-w-4xl mx-auto">
+
+        <?= $message ?>
+
+      </div>
+
+    <?php endif; ?>
     <?php require "../views/{$view}.view.php" ?>
   </main>
 
