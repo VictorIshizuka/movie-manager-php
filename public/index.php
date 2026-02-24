@@ -1,6 +1,8 @@
 <?php
 
 require "../models/User.php";
+require "../models/Category.php";
+require "../models/Movie.php";
 require "../models/Evaluation.php";
 
 session_start();

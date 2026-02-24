@@ -4,27 +4,29 @@
 
   <main class="text-gray-400 p-12">
 
-    <div class="w-full flex justify-between items-center px-20">
-      <div class="text-2xl font-bold font-rammetto text-white">Explorar</div>
-      <div class="mb-1 flex space-x-2">
-        <form class=" border-r border-gray-400/20  pr-2">
-          <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-              <i class="ph ph-magnifying-glass"></i>
+    <?php if ($view == 'my-movies' || $view == 'index'): ?>
+      <div class="w-full flex justify-between items-center px-20">
+        <div class="text-2xl font-bold font-rammetto text-white">Explorar</div>
+        <div class="mb-1 flex space-x-2">
+          <form class=" <?= $view == 'my-movies' ? 'border-r border-gray-400/20 pr-2' : '' ?>">
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                <i class="ph ph-magnifying-glass"></i>
+              </div>
+              <input type="search" name="search" placeholder="Pesquisar filme"
+                class="w-full pl-10 pr-4 py-2 rounded-sm bg-transparent border border-gray-400/40 text-white focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all placeholder:text-gray-600">
             </div>
-            <input type="search" name="search" placeholder="Pesquisar filme"
-              class="w-full pl-10 pr-4 py-2 rounded-sm bg-transparent border border-gray-400/40 text-white focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all placeholder:text-gray-600">
-          </div>
-        </form>
+          </form>
 
-        <?php if ($view == 'my-movies'): ?>
-          <button type="submit"
-            class=" px-2 bg-purple-700 gap-2 hover:bg-purple-600 text-white text-sm font-semibold rounded-sm transition-all shadow-lg shadow-purple-900/40 tracking-widest">
-            <i class="ph ph-plus"></i> <span>Novo</span>
-          </button>
-        <?php endif; ?>
+          <?php if ($view == 'my-movies'): ?>
+            <a href="/create-movie"
+              class=" p-2 bg-purple-700 flex items-center gap-2 hover:bg-purple-600 text-white text-sm font-semibold rounded-sm transition-all shadow-lg shadow-purple-900/40 tracking-widest">
+              <i class="ph ph-plus"></i> <span>Novo</span>
+            </a>
+          <?php endif; ?>
+        </div>
       </div>
-    </div>
+    <?php endif; ?>
     <?php require "../views/{$view}.view.php" ?>
   </main>
 

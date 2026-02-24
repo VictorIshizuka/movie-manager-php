@@ -2,7 +2,7 @@
 
 $classActive = 'bg-gray-800 text-purple-400 font-bold rounded-sm';
 
-$class = 'hover:text-white transition';
+$classDefault = 'hover:text-white transition';
 
 if ($view == 'index') {
   $classExplorar = $classActive;
