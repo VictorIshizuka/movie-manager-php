@@ -1,5 +1,6 @@
 <?php
 
-$myMovies = Movie::search(auth()->id, $_REQUEST['search']?? '');
 
-view('my-movies', compact('myMovies'));
+$searchValue = $_REQUEST['search'] ?? '';
+$myMovies = Movie::search(auth()->id, $searchValue);
+view('my-movies', compact('myMovies', 'searchValue'));

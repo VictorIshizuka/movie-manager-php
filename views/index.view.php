@@ -5,5 +5,22 @@
       <?php require '../views/components/card-movie.php' ?>
 
     <?php endforeach; ?>
+  <?php elseif (!empty($searchValue)): ?>
+
+    <div class="absolute inset-0 flex flex-col items-center justify-center ">
+      <i class="ph ph-film-slate" style="font-size:32px;"></i>
+      <div class="flex items-center flex-col">
+        <p>Nenhum filme encontrado com "<?= $searchValue ?>"</p>
+        <p>Que tal tentar outra busca?</p>
+      </div>
+      <a href="/" class=" p-2  shadow-xl hover:underline">
+        X Limpar filtro
+      </a>
+    </div>
+  <?php else: ?>
+    <div class="absolute inset-0 flex items-center justify-center ">
+      <i class="ph ph-film-slate"></i>
+      <p>Desculpe! Não há filmes para explorar no momento</p>
+    </div>
   <?php endif; ?>
 </section>

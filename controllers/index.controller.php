@@ -1,4 +1,5 @@
 <?php
 
-$movies = Movie::search(filter:$_REQUEST['search'] ?? '');
-view('index', compact('movies'));
+$searchValue = $_REQUEST['search'] ?? '';
+$movies = Movie::search(filter:$searchValue);
+view('index', compact('movies', 'searchValue'));

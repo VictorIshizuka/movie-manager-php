@@ -13,7 +13,7 @@
               <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                 <i class="ph ph-magnifying-glass"></i>
               </div>
-              <input type="search" name="search" placeholder="Pesquisar filme"
+              <input type="search" name="search" placeholder="Pesquisar filme" value="<?= $searchValue ?? '' ?>"
                 class="w-full pl-10 pr-4 py-2 rounded-sm bg-transparent border border-gray-400/40 text-white focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all placeholder:text-gray-600">
             </div>
           </form>
