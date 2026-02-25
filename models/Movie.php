@@ -66,4 +66,27 @@ class Movie
   {
     return (new self)->query('m.user_id = :user_id', params: ['user_id' => $user_id])->fetchAll();
   }
+
+  public static function search($user_id = null, $filter = null)
+  {
+    $conditions = [];
+    $params = [];
+
+    // filtro por usuário
+    if ($user_id !== null) {
+      $conditions[] = 'm.user_id = :user_id';
+      $params['user_id'] = $user_id;
+    }
+
+    // filtro por título
+    if ($filter !== null && $filter !== '') {
+      $conditions[] = 'm.title LIKE :filter';
+      $params['filter'] = "%$filter%";
+    }
+
+    // monta WHERE
+    $where = count($conditions) ? implode(' AND ', $conditions) : '1=1';
+
+    return (new self)->query($where, $params)->fetchAll();
+  }
 }
