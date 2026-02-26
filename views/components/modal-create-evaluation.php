@@ -24,16 +24,30 @@
           <label class="text-gray-400 text-xs uppercase font-semibold tracking-widest block mb-3">Sua Avaliação:</label>
           <div class="flex flex-row-reverse justify-end gap-2">
             <?php for ($i = 5; $i >= 1; $i--): ?>
-              <input type="radio" name="note" value="<?= $i ?>" id="star-<?= $i ?>" class="hidden peer">
+              <input type="radio" name="note" value="<?= $i ?>" id="star-<?= $i ?>"  class="hidden peer">
               <label for="star-<?= $i ?>" class="ph ph-star text-2xl cursor-pointer text-gray-700 peer-checked:text-purple-500 peer-checked:ph-fill hover:text-purple-500 hover:ph-fill transition-all"></label>
             <?php endfor; ?>
+          </div>
+          <div class="h-5 mt-1">
+            <?php if ($error = get_error($errors, 'note')): ?>
+              <p class="text-red-500 text-[10px] ml-1 animate-pulse italic leading-none">
+                <?= $error ?>
+              </p>
+            <?php endif; ?>
           </div>
         </div>
 
         <div>
           <label class="text-gray-400 text-xs uppercase font-bold tracking-widest block mb-2">Comentário</label>
           <textarea name="comment" rows="4" placeholder="O que você achou do filme?"
-            class="w-full bg-gray-950 border border-gray-800 rounded-sm p-3 text-white focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all resize-none"></textarea>
+            class="<?= get_error($errors, 'comment') ? 'border-red-500' : 'border-gray-800' ?> w-full bg-gray-950 border border-gray-800 rounded-sm p-3 text-white focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all resize-none"></textarea>
+          <div class="h-5 mt-1">
+            <?php if ($error = get_error($errors, 'comment')): ?>
+              <p class="text-red-500 text-[10px] ml-1 animate-pulse italic leading-none">
+                <?= $error ?>
+              </p>
+            <?php endif; ?>
+          </div>
         </div>
 
         <div class="flex justify-end items-center gap-4 text-xs">

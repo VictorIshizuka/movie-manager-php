@@ -62,8 +62,8 @@
 <div class="w-full flex justify-between items-center mt-6">
 
   <h2 class="text-xl font-bold text-white">Avaliações</h2>
-  <a href="?id=<?= $movie->id ?>&avaliar=true"
-    class="flex gap-2 items-center bg-purple-700 hover:bg-purple-600 px-4 py-2 rounded-sm font-semibold text-white tracking-widest transition-all">
+  <a href="<?= auth() ? "?id=$movie->id&avaliar=true" : '/login'  ?>"
+    class=" flex gap-2 items-center bg-purple-700 hover:bg-purple-600 px-4 py-2 rounded-sm font-semibold text-white tracking-widest transition-all">
     <i class="ph-fill ph-star"></i> Avaliar Filme
   </a>
 </div>

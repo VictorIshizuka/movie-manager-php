@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       'year_release' => $_POST['year_release'],
       'user_id' => auth()->id,
       'category_id' => $_POST['category_id'],
-      'image' => $imagePath
+      'image' => $image
     ]);
 
     flash()->push('message', 'Filme cadastrado com sucesso!');

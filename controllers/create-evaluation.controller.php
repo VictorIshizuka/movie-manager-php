@@ -9,9 +9,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     'comment' => ['required'],
     'note' => ['required'],
   ], $_POST);
-
-  if ($validation->isInvalid('evaluation')) {
-    header('Location: /movie?id=' . $movie_id);
+  
+  if ($validation->isInvalid('movie')) {
+    header('Location: /movie?id=' . $movie_id.'&avaliar=true');
     exit();
   }
 

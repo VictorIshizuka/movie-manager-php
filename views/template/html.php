@@ -63,7 +63,7 @@ function get_error($errors, $field)
 
 ?>
 
-<?php if (auth() ||  $view == 'index'): ?>
+<?php if (auth() ||  $view == 'index' || $view == 'movie' ): ?>
 
   <?php require "../views/template/app.php" ?>
 
