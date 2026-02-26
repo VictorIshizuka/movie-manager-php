@@ -1,38 +1,28 @@
 <?php
 
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  header("Location:/movie?id=" .  $_POST['movie_id']);
-  exit();
-}
-
-if (!auth()) {
-  abort(403);
-  exit();
-}
+if (!auth()) abort(403);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-  $comment = $_POST['comment'];
-  $note = $_POST['rating'];
-  $user_id = auth()->id;
   $movie_id = $_POST['movie_id'];
 
   $validation = Validation::validate([
     'comment' => ['required'],
     'note' => ['required'],
-  ], $POST);
+  ], $_POST);
 
   if ($validation->isInvalid('evaluation')) {
-    header('Location:/movie?id=' . $movie_id);
+    header('Location: /movie?id=' . $movie_id);
+    exit();
   }
 
-  $database->query(
-    "INSERT INTO evaluation ( comment, note, user_id, movie_id )
-              VALUES ( :comment, :note, :user_id, :movie_id);",
-    params: compact('comment', 'note', 'user_id', 'movie_id')
-  );
+  Evaluation::create([
+    'comment' => $_POST['comment'],
+    'note' => $_POST['note'],
+    'user_id' => auth()->id,
+    'movie_id' => $movie_id
+  ]);
 
-  flash()->push('message', 'Avaliação enviada com sucesso!');
-  header("Location:/movie?id=" .  $_POST['movie_id']);
+  flash()->push('message', 'Avaliação enviada!');
+  header("Location: /movie?id=" . $movie_id);
+  exit();
 }

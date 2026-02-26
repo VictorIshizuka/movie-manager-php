@@ -24,7 +24,7 @@
           <label class="text-gray-400 text-xs uppercase font-semibold tracking-widest block mb-3">Sua Avaliação:</label>
           <div class="flex flex-row-reverse justify-end gap-2">
             <?php for ($i = 5; $i >= 1; $i--): ?>
-              <input type="radio" name="rating" value="<?= $i ?>" id="star-<?= $i ?>" class="hidden peer">
+              <input type="radio" name="note" value="<?= $i ?>" id="star-<?= $i ?>" class="hidden peer">
               <label for="star-<?= $i ?>" class="ph ph-star text-2xl cursor-pointer text-gray-700 peer-checked:text-purple-500 peer-checked:ph-fill hover:text-purple-500 hover:ph-fill transition-all"></label>
             <?php endfor; ?>
           </div>
