@@ -16,6 +16,8 @@ O **Manager Movie** é uma evolução direta do aprendizado aplicado no  *DevShe
 * **Componentização:** Uso de componentes reutilizáveis para Cards de filmes, barra de navegação tela de login e sistemas de avaliação (estrelas).
 * **UI Dinâmica:** Modal de avaliação com efeito *backdrop-blur* e preview de imagem em tempo real no cadastro. (uso do js apenas para isso, pois PHP nao tem está capacidade)
 
+  ![1772132018189](image/Readme/1772132018189.png)
+
   ![1772131681439](image/Readme/1772131681439.png)
 
 ![1772131750438](image/Readme/1772131750438.png)
@@ -91,7 +93,7 @@ Diferente de versões anteriores, o **Manager Movie** implementa:
 ### 1️⃣ Clone e Configuração
 
 ```
-git clone https://github.com/seu-usuario/manager-movie-php.git
+git clone https://github.com/VictorIshizuka/manager-movie-php.git
 cd manager-movie-php
 ```
 
@@ -115,4 +117,3 @@ Acesse no navegador: `http://localhost:8000`
 **Victor Ishizuka**
 
 > Desenvolvedor focado em construir aplicações PHP sólidas e bem estruturadas.
->
