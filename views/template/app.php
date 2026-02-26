@@ -45,4 +45,24 @@
     <?php require "../views/{$view}.view.php" ?>
   </main>
 
+  <script>
+    function previewImage(event) {
+      const input = event.target;
+      const preview = document.getElementById('preview');
+      const placeholder = document.getElementById('placeholder');
+
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        }
+
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+  </script>
+
 </body>

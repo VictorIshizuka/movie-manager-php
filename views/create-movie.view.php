@@ -55,18 +55,29 @@
         </div>
       </div>
 
-      <div class="flex-1 relative">
-        <div class="absolute inset-y-0 left-0 bottom-6 pl-3 flex items-center pointer-events-none text-gray-600">
-          <i class="ph ph-tag"></i>
+      <div class="mb-1">
+        <div class="flex-1 relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-600">
+            <i class="ph ph-tag"></i>
+          </div>
+          <select name="category_id" class="w-full pl-10 pr-4 py-3 rounded-sm bg-gray-950 border border-gray-800 text-gray-400 focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all appearance-none cursor-pointer">
+            <option value="" selected disabled>Categoria</option>
+            <?php foreach ($categories as $category): ?>
+              <option value="<?= $category['id'] ?>"><?= $category['name'] ?></option>
+            <?php endforeach; ?>
+          </select>
+          <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-600">
+            <i class="ph ph-caret-down"></i>
+          </div>
         </div>
-        <select name="category_id" class="w-full pl-10 pr-4 py-3 rounded-sm bg-gray-950 border border-gray-800 text-gray-400 focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all appearance-none">
-          <option value="" selected>Categoria</option>
-          <?php foreach ($categories as $category): ?>
-            <option value="<?= $category['id'] ?>"><?= $category['name'] ?></option>
-          <?php endforeach; ?>
-        </select>
+        <div class="h-5 mt-1">
+          <?php if ($error = get_error($errors, 'category_id')): ?>
+            <p class="text-red-500 text-[10px] ml-1 animate-pulse italic leading-none">
+              <?= $error ?>
+            </p>
+          <?php endif; ?>
+        </div>
       </div>
-
     </div>
 
     <div class="mb-1">
